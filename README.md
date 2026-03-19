@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Solar Savings Calculator
 
-## Getting Started
+A production-style Next.js App Router website for a premium, trust-focused solar savings calculator. The site is designed as a serious MVP for homeowners who want a grounded estimate before talking to an installer.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router
+- TypeScript
+- Tailwind CSS 4
+- React 19
+- Server Components by default
+- Client Components only for calculator interactivity
+
+## Included Routes
+
+- `/`
+- `/solar-savings-calculator`
+- `/about`
+- `/disclaimer`
+- `/blog`
+- `/blog/[slug]`
+
+## Features
+
+- Conversion-focused homepage and calculator landing page
+- Shared calculator engine in [`lib/calculator/engine.ts`](/Users/johnmccants/app/solarsavingsnext/lib/calculator/engine.ts)
+- Reusable UI components for layout, inputs, results, FAQ, and blog cards
+- Local blog content with 3 seeded posts
+- Metadata helper with canonical URLs, Open Graph, and Twitter metadata
+- `robots.txt` and `sitemap.xml` metadata routes
+- Dynamic OG image route for social sharing
+- Vercel-ready structure and deploy-friendly defaults
+
+## Project Structure
+
+```text
+app/
+components/
+content/
+lib/
+  calculator/
+types/
+public/
+```
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## Production Build
+
+```bash
+npm run build
+npm start
+```
+
+## Environment
+
+Set the public site URL in production so canonical URLs and metadata point to your deployed domain:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://www.your-domain.com
+```
+
+If this variable is not set, the app falls back to `https://www.solarsavingscalculator.com`.
+
+## Notes For Future Enhancements
+
+- Utility API integration
+- Geolocation and location-based rate lookup
+- Saved estimates
+- PDF report generation
+- Installer matching
+- Optional lead capture
+- Analytics event tracking
+- Location-specific SEO landing pages
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run start
+npm run lint
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# solarsavingsnext
